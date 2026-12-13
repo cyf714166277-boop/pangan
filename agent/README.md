@@ -12,6 +12,10 @@
             └─ 长期记忆 ~/.pangan/<学员>.json (src/memory.js) · 调用追踪 ~/.pangan/traces/*.jsonl
 ```
 
+## 网页版
+
+公开网页里的「问铜板」用的是同一套工具和规则的浏览器移植版（`js/pg_agent.js`，构建时由 `tools/web/build_web.sh` 从 `tools/web/pg_agent.js` 复制）。测试者在问铜板底部点 ⚙ 接入自己的 AI 后，问铜板就变成这个 Agent；没接入时保持原来的离线讲解。
+
 ## 工具
 
 | 工具 | 作用 | 设计要点 |
