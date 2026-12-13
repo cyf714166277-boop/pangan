@@ -1,0 +1,20 @@
+{
+  "name": "pangan-agent",
+  "version": "0.1.0",
+  "description": "盘感 AI 陪练 Agent：MCP 工具层 + 陪练循环 + 长期记忆 + 调用追踪",
+  "type": "module",
+  "private": true,
+  "bin": { "pangan-mcp": "src/mcp-server.js", "pangan-coach": "src/coach-cli.js" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "mcp": "node src/mcp-server.js",
+    "coach": "node src/coach-cli.js",
+    "demo": "node src/coach-cli.js --demo --user demo"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}
