@@ -1,0 +1,27 @@
+# 盘感 AI 中转：持有 Anthropic API Key，按邀请码限额，前端只拿到回答文本。
+name = "pangan-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# 让 Worker 跑在离 Anthropic API 近的机房（也避开不支持的地区）
+[placement]
+mode = "smart"
+
+[vars]
+MODEL = "claude-opus-5-5"          # 可改 claude-sonnet-5-5 / claude-haiku-5-5
+WINDOW_HOURS = "5"                 # 额度窗口
+WINDOW_BUDGET_USD = "5"            # 全体用户每个窗口的总上限（美元）
+USERS = "50"                       # 每人上限 = 总上限 / USERS
+BETA_START = "2026-12-14T00:00:00+08:00"
+BETA_END = "2026-12-20T23:59:59+08:00"
+ALLOWED_ORIGIN = "https://cyf714166277-boop.github.io"
+# 机密（GitHub Secrets 注入，不进代码）：ANTHROPIC_API_KEY, INVITE_CODES, OWNER_CODES
+
+[[durable_objects.bindings]]
+name = "LEDGER"
+class_name = "Ledger"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Ledger"]

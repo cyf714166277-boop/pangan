@@ -351,7 +351,7 @@
         <input type="text" id="obi" maxlength="12" placeholder="PG-XXXXX" autocomplete="off" style="width:100%;margin:14px 0;text-transform:uppercase">
         <p class="tiny">每个邀请码对应一个匿名编号，不收集手机号、姓名等个人信息。邀请码请向发布者索取</p><div id="obm" class="tiny" style="color:var(--brick)"></div>
         <div class="row" style="justify-content:flex-end"><button class="btn pri" id="obn">进入</button></div></div></div>`;
-      const go = () => { if (PG.enter($('#obi').value)) s2(); else $('#obm').textContent = '邀请码不正确，请检查后再试。'; };
+      const go = () => { if (PG.enter($('#obi').value)) s2(); else $('#obm').textContent = PG.betaOver() ? '这一期内测已经结束，感谢关注。' : '邀请码不正确，请检查后再试。'; };
       $('#obn').onclick = go; $('#obi').onkeydown = e => { if (e.key === 'Enter') go(); }; setTimeout(() => $('#obi').focus(), 30);
     };
     const s2 = () => {

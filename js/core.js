@@ -81,7 +81,7 @@ ${extra || ''}`;
       el.textContent = t;
       return t;
     } catch (e) {
-      el.textContent = (e.code === 'offline' || e.code === 'not_granted') ? (fallback || '公开版暂未接入 AI，下面的讲解是离线版。') : '铜板暂时答不上来（' + (e.code || e.message) + '），稍后再试。';
+      el.textContent = (e.code === 'offline' || e.code === 'not_granted' || e.code === 'quota' || e.code === 'ended' || e.code === 'not_started' || e.code === 'bad_code') ? ((e.code !== 'offline' ? e.message + '。' : '') + (fallback || '铜板现在连不上 AI，下面的讲解是离线版。')) : '铜板暂时答不上来（' + (e.message || e.code) + '），稍后再试。';
     }
   };
 
@@ -241,7 +241,7 @@ ${extra || ''}`;
             S.chat.push({ r: 'a', t }); Q.save();
             d.textContent = t;
           } catch (err) {
-            const off = '（离线）我现在连不上 AI。你可以先去晨报社看今天的“影响链”，或者到书院按路线读第一本书。公开版暂未接入 AI 对话，敬请期待。';
+            const off = '（离线）我现在连不上 AI。你可以先去晨报社看今天的“影响链”，或者到书院按路线读第一本书。等 AI 恢复后，我就能结合你的记录回答。';
             d.textContent = off; S.chat.push({ r: 'a', t: off }); Q.save();
           }
         };

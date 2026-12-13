@@ -107,13 +107,15 @@ var PG = window.PG = {};
   const h32 = s => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   PG.inviteOk = code => {
     const c = String(code || '').trim().toUpperCase().replace(/\s/g, '');
-    if (c === 'PG-DEMO') return c;
+    if (c === 'PG-DEMO') return null;
     const m = /^PG-([A-Z2-9]{4})([A-Z2-9])$/.exec(c); if (!m) return null;
     return ALPH[h32('pangan:' + m[1]) % ALPH.length] === m[2] ? c : null;
   };
   PG.makeInvites = n => { const out = [], r = Q.R && Q.R.rng ? Q.R.rng(20261212) : Math.random; while (out.length < n) { let b = ''; for (let i = 0; i < 4; i++) b += ALPH[Math.floor(r() * ALPH.length)]; const c = 'PG-' + b + ALPH[h32('pangan:' + b) % ALPH.length]; if (!out.includes(c)) out.push(c); } return out; };
+  PG.betaOver = () => { const e = (window.PANGAN_WEB || {}).betaEnd; return !!e && Date.now() > Date.parse(e); };
   PG.enter = code => {
     const c = PG.inviteOk(code); if (!c) return false;
+    if (PG.betaOver() && h32('owner:' + c) !== (window.PANGAN_WEB || {}).ownerH) return false;
     P.invite = c; P.uid = 'u' + h32('uid:' + c).toString(36);
     if (!P.firstDay) P.firstDay = PG.today();
     PG.trackOnce('first_enter');

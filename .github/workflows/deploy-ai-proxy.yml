@@ -1,0 +1,29 @@
+# 手动运行：部署「盘感 AI 中转」到 Cloudflare Workers。
+# 需要在仓库 Settings → Secrets and variables → Actions 里先添加：
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ANTHROPIC_API_KEY, INVITE_CODES, OWNER_CODES
+name: Deploy AI proxy
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+        working-directory: worker
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          secrets: |
+            ANTHROPIC_API_KEY
+            INVITE_CODES
+            OWNER_CODES
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          INVITE_CODES: ${{ secrets.INVITE_CODES }}
+          OWNER_CODES: ${{ secrets.OWNER_CODES }}
